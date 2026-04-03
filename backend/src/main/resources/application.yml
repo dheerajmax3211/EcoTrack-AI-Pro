@@ -1,0 +1,169 @@
+server:
+  port: 8085
+  servlet:
+    context-path: /
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/plain
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: ecotrack-ai-pro
+  
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/ecotrack_db?currentSchema=waste_tracker
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5000
+  
+  jooq:
+    sql-dialect: POSTGRES
+  
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      write-date-keys-as-timestamps: false
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: UTC
+    default-property-inclusion: non_null
+  
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enabled: true
+
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+
+# AI Configuration (OpenRouter - OpenAI compatible)
+ai:
+  provider: openrouter
+  openrouter:
+    api-key: ${OPENROUTER_API_KEY:}
+    base-url: https://openrouter.ai/api/v1
+    model: ${AI_MODEL:openai/gpt-4o-mini}
+
+# JWT Configuration
+jwt:
+  secret: ecotrack-pro-jwt-secret-key-2026-must-be-at-least-256-bits-long-for-hs256-algorithm
+  expiration: 900000
+  refresh-expiration: 604800000
+
+# Rate Limiting
+rate-limit:
+  authenticated:
+    capacity: 100
+    refill-tokens: 100
+    refill-minutes: 1
+  unauthenticated:
+    capacity: 20
+    refill-tokens: 20
+    refill-minutes: 1
+  ai:
+    capacity: 5
+    refill-tokens: 5
+    refill-minutes: 1
+
+# SpringDoc OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tagsSorter: alpha
+    operationsSorter: method
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    com.ecotrack: DEBUG
+    org.springframework.security: DEBUG
+    org.jooq: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# File Upload
+file:
+  upload:
+    max-size: ${FILE_MAX_SIZE:10485760}
+    allowed-types: ${FILE_ALLOWED_TYPES:image/jpeg,image/png,image/gif,image/webp}
+
+# Storage Configuration
+storage:
+  upload-dir: ${STORAGE_UPLOAD_DIR:uploads}
+  max-file-size: ${STORAGE_MAX_FILE_SIZE:10485760}
+  allowed-mime-types:
+    - image/jpeg
+    - image/png
+    - image/gif
+    - image/webp
+
+# WebSocket Configuration
+websocket:
+  endpoint: /ws
+  allowed-origins: ${WEBSOCKET_ALLOWED_ORIGINS:http://localhost:3015}
+  broker:
+    destinations: /topic,/queue
+  application-prefix: /app
+  user-prefix: /user
+
+# Gamification Settings
+gamification:
+  achievements:
+    first-entry:
+      name: "First Entry"
+      description: "Logged your first waste entry"
+    ten-entries:
+      name: "Ten Entries"
+      description: "Logged 10 waste entries"
+    fifty-entries:
+      name: "Fifty Entries"
+      description: "Logged 50 waste entries"
+    hundred-entries:
+      name: "Hundred Entries"
+      description: "Logged 100 waste entries"
+    recycle-champion:
+      threshold-kg: ${GAMIFICATION_RECYCLE_CHAMPION_KG:100}
+    eco-warrior:
+      threshold-kg: ${GAMIFICATION_ECO_WARRIOR_KG:500}
+    zero-waste-week:
+      days: 7
+    consistent-tracker:
+      streak-days: 30
+  leaderboard:
+    max-entries: ${GAMIFICATION_LEADERBOARD_MAX:50}

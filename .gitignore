@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+target/
+.classpath
+.project
+.settings/
+bin/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Environment
+.env
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Build
+dist/
+build/
+*.jar
+*.war
+
+# Docker
+postgres_data/
+redis_data/
+pgadmin_data/
+
+# Test coverage
+coverage/
+
+# Misc
+*.tmp
+*.bak
