@@ -304,5 +304,4 @@ Once the backend is running:
 4. **Rate limiting** - Three tiers (authenticated, unauthenticated, AI) protect against abuse, especially for costly AI API calls.
 
 5. **3D EcoTree** - The tree's scale and color are direct visualizations of user behavior, creating an emotional connection to recycling habits.
-#   E c o T r a c k - A I - P r o  
- 
+#
